@@ -33,21 +33,30 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import static pro.mikey.justhammers.HammerTags.HAMMER_NO_SMASHY;
+import static pro.mikey.justhammers.HammerTags.SPADES_NO_SMASHY;
+import static pro.mikey.justhammers.HammerTags.HATCHETS_NO_SMASHY;
 
 public class HammerItem extends Item {
     private final int depth;
     private final int radius;
 
-    public HammerItem(Item.Properties rootProperties, ToolMaterial tier, int radius, int depth, int level) {
-        super(computeProperties(tier, rootProperties, level));
+    public HammerItem(Item.Properties rootProperties, ToolMaterial tier, int radius, int depth, int level, String tooltype) {
+        super(computeProperties(tier, rootProperties, level, tooltype));
 
         this.depth = depth;
         this.radius = radius;
     }
 
-    private static Item.Properties computeProperties(ToolMaterial tier, Item.Properties properties, int level) {
-        properties.pickaxe(wrapMaterial(tier, computeDurability(tier, level)), 1.0F, -2.8F);
-
+    private static Item.Properties computeProperties(ToolMaterial tier, Item.Properties properties, int level, String tooltype) {
+        if (tooltype == "pickaxe") {
+            properties.pickaxe(wrapMaterial(tier, computeDurability(tier, level)), 1.0F, -2.8F);
+        }
+        if (tooltype == "shovel") {
+            properties.shovel(wrapMaterial(tier, computeDurability(tier, level)), 1.0F, -2.8F);
+        }
+        if (tooltype == "axe") {
+            properties.axe(wrapMaterial(tier, computeDurability(tier, level)), 1.0F, -2.8F);
+        }
         if (tier == ToolMaterial.NETHERITE) {
             properties.fireResistant();
         }
@@ -192,7 +201,7 @@ public class HammerItem extends Item {
             }
 
             var correctForDrops = toolComponent.isCorrectForDrops(targetState);
-            if (!correctForDrops || targetState.is(HammerTags.HAMMER_NO_SMASHY)) {
+            if (!correctForDrops || targetState.is(HAMMER_NO_SMASHY) || targetState.is(SPADES_NO_SMASHY) || targetState.is(HATCHETS_NO_SMASHY)) {
                 continue;
             }
 
@@ -260,7 +269,7 @@ public class HammerItem extends Item {
             return false;
         }
 
-        if (targetState.is(HAMMER_NO_SMASHY)) {
+        if (targetState.is(HAMMER_NO_SMASHY) || targetState.is(SPADES_NO_SMASHY) || targetState.is(HATCHETS_NO_SMASHY)) {
             return false;
         }
 

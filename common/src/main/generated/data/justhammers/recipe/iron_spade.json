@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "minecraft:stick",
+    "c": "minecraft:string"
+  },
+  "pattern": [
+    "cac",
+    " b ",
+    " b "
+  ],
+  "result": {
+    "id": "justhammers:iron_spade"
+  }
+}

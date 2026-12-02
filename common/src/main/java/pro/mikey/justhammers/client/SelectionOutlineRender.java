@@ -72,7 +72,7 @@ public class SelectionOutlineRender {
         }
 
         var correctForDrops = toolComponent.isCorrectForDrops(block);
-        if (!correctForDrops || block.is(HammerTags.HAMMER_NO_SMASHY)) {
+        if (!correctForDrops || block.is(HammerTags.HAMMER_NO_SMASHY) || block.is(HammerTags.SPADES_NO_SMASHY) || block.is(HammerTags.HATCHETS_NO_SMASHY)) {
             return;
         }
 

@@ -1,0 +1,29 @@
+{
+  "values": [
+    "justhammers:stone_spade",
+    "justhammers:iron_spade",
+    "justhammers:gold_spade",
+    "justhammers:diamond_spade",
+    "justhammers:netherite_spade",
+    "justhammers:stone_impact_spade",
+    "justhammers:iron_impact_spade",
+    "justhammers:gold_impact_spade",
+    "justhammers:diamond_impact_spade",
+    "justhammers:netherite_impact_spade",
+    "justhammers:stone_reinforced_spade",
+    "justhammers:iron_reinforced_spade",
+    "justhammers:gold_reinforced_spade",
+    "justhammers:diamond_reinforced_spade",
+    "justhammers:netherite_reinforced_spade",
+    "justhammers:stone_reinforced_impact_spade",
+    "justhammers:iron_reinforced_impact_spade",
+    "justhammers:gold_reinforced_impact_spade",
+    "justhammers:diamond_reinforced_impact_spade",
+    "justhammers:netherite_reinforced_impact_spade",
+    "justhammers:stone_destructor_spade",
+    "justhammers:iron_destructor_spade",
+    "justhammers:gold_destructor_spade",
+    "justhammers:diamond_destructor_spade",
+    "justhammers:netherite_destructor_spade"
+  ]
+}

@@ -15,7 +15,10 @@ public interface HammerItems {
             .setId(ResourceKey.create(Registries.ITEM, Hammers.id(name)));
 
     List<RegistryHolder<Item, HammerItem>> HAMMERS = new ArrayList<>();
+    List<RegistryHolder<Item, HammerItem>> SPADES = new ArrayList<>();
+    List<RegistryHolder<Item, HammerItem>> HATCHETS = new ArrayList<>();
 
+    //Pickaxe
     RegistryHolder<Item, HammerItem> STONE_HAMMER = registerHammer("stone", ToolMaterial.STONE, SizeOption.THREE_THREE, 1);
     RegistryHolder<Item, HammerItem> IRON_HAMMER = registerHammer("iron", ToolMaterial.IRON, SizeOption.THREE_THREE, 1);
     RegistryHolder<Item, HammerItem> GOLD_HAMMER = registerHammer("gold", ToolMaterial.GOLD, SizeOption.THREE_THREE, 1);
@@ -46,6 +49,69 @@ public interface HammerItems {
     RegistryHolder<Item, HammerItem> DIAMOND_FIVE_DESTROY_HAMMER = registerHammer("diamond_destructor", ToolMaterial.DIAMOND, SizeOption.FIVE_FIVE_FIVE, 5);
     RegistryHolder<Item, HammerItem> NETHERITE_FIVE_DESTROY_HAMMER = registerHammer("netherite_destructor", ToolMaterial.NETHERITE, SizeOption.FIVE_FIVE_FIVE, 5);
 
+    //Spades
+    RegistryHolder<Item, HammerItem> STONE_SPADE = registerShovel("stone", ToolMaterial.STONE, SizeOption.THREE_THREE, 1);
+    RegistryHolder<Item, HammerItem> IRON_SPADE = registerShovel("iron", ToolMaterial.IRON, SizeOption.THREE_THREE, 1);
+    RegistryHolder<Item, HammerItem> GOLD_SPADE = registerShovel("gold", ToolMaterial.GOLD, SizeOption.THREE_THREE, 1);
+    RegistryHolder<Item, HammerItem> DIAMOND_SPADE = registerShovel("diamond", ToolMaterial.DIAMOND, SizeOption.THREE_THREE, 1);
+    RegistryHolder<Item, HammerItem> NETHERITE_SPADE = registerShovel("netherite", ToolMaterial.NETHERITE, SizeOption.THREE_THREE, 1);
+
+    RegistryHolder<Item, HammerItem> STONE_IMPACT_SPADE = registerShovel("stone_impact", ToolMaterial.STONE, SizeOption.THREE_THREE_THREE, 2);
+    RegistryHolder<Item, HammerItem> IRON_IMPACT_SPADE = registerShovel("iron_impact", ToolMaterial.IRON, SizeOption.THREE_THREE_THREE, 2);
+    RegistryHolder<Item, HammerItem> GOLD_IMPACT_SPADE = registerShovel("gold_impact", ToolMaterial.GOLD, SizeOption.THREE_THREE_THREE, 2);
+    RegistryHolder<Item, HammerItem> DIAMOND_IMPACT_SPADE = registerShovel("diamond_impact", ToolMaterial.DIAMOND, SizeOption.THREE_THREE_THREE, 2);
+    RegistryHolder<Item, HammerItem> NETHERITE_IMPACT_SPADE = registerShovel("netherite_impact", ToolMaterial.NETHERITE, SizeOption.THREE_THREE_THREE, 2);
+
+    RegistryHolder<Item, HammerItem> STONE_FIVE_SPADE = registerShovel("stone_reinforced", ToolMaterial.STONE, SizeOption.FIVE_FIVE, 3);
+    RegistryHolder<Item, HammerItem> IRON_FIVE_SPADE = registerShovel("iron_reinforced", ToolMaterial.IRON, SizeOption.FIVE_FIVE, 3);
+    RegistryHolder<Item, HammerItem> GOLD_FIVE_SPADE = registerShovel("gold_reinforced", ToolMaterial.GOLD, SizeOption.FIVE_FIVE, 3);
+    RegistryHolder<Item, HammerItem> DIAMOND_FIVE_SPADE = registerShovel("diamond_reinforced", ToolMaterial.DIAMOND, SizeOption.FIVE_FIVE, 3);
+    RegistryHolder<Item, HammerItem> NETHERITE_FIVE_SPADE = registerShovel("netherite_reinforced", ToolMaterial.NETHERITE, SizeOption.FIVE_FIVE, 3);
+
+    RegistryHolder<Item, HammerItem> STONE_FIVE_IMPACT_SPADE = registerShovel("stone_reinforced_impact", ToolMaterial.STONE, SizeOption.FIVE_FIVE_THREE, 4);
+    RegistryHolder<Item, HammerItem> IRON_FIVE_IMPACT_SPADE = registerShovel("iron_reinforced_impact", ToolMaterial.IRON, SizeOption.FIVE_FIVE_THREE, 4);
+    RegistryHolder<Item, HammerItem> GOLD_FIVE_IMPACT_SPADE = registerShovel("gold_reinforced_impact", ToolMaterial.GOLD, SizeOption.FIVE_FIVE_THREE, 4);
+    RegistryHolder<Item, HammerItem> DIAMOND_FIVE_IMPACT_SPADE = registerShovel("diamond_reinforced_impact", ToolMaterial.DIAMOND, SizeOption.FIVE_FIVE_THREE, 4);
+    RegistryHolder<Item, HammerItem> NETHERITE_FIVE_IMPACT_SPADE = registerShovel("netherite_reinforced_impact", ToolMaterial.NETHERITE, SizeOption.FIVE_FIVE_THREE, 4);
+
+    RegistryHolder<Item, HammerItem> STONE_FIVE_DESTROY_SPADE = registerShovel("stone_destructor", ToolMaterial.STONE, SizeOption.FIVE_FIVE_FIVE, 5);
+    RegistryHolder<Item, HammerItem> IRON_FIVE_DESTROY_SPADE = registerShovel("iron_destructor", ToolMaterial.IRON, SizeOption.FIVE_FIVE_FIVE, 5);
+    RegistryHolder<Item, HammerItem> GOLD_FIVE_DESTROY_SPADE = registerShovel("gold_destructor", ToolMaterial.GOLD, SizeOption.FIVE_FIVE_FIVE, 5);
+    RegistryHolder<Item, HammerItem> DIAMOND_FIVE_DESTROY_SPADE = registerShovel("diamond_destructor", ToolMaterial.DIAMOND, SizeOption.FIVE_FIVE_FIVE, 5);
+    RegistryHolder<Item, HammerItem> NETHERITE_FIVE_DESTROY_SPADE = registerShovel("netherite_destructor", ToolMaterial.NETHERITE, SizeOption.FIVE_FIVE_FIVE, 5);
+
+    //Hatchets
+    RegistryHolder<Item, HammerItem> STONE_HATCHET = registerAxe("stone", ToolMaterial.STONE, SizeOption.THREE_THREE, 1);
+    RegistryHolder<Item, HammerItem> IRON_HATCHET = registerAxe("iron", ToolMaterial.IRON, SizeOption.THREE_THREE, 1);
+    RegistryHolder<Item, HammerItem> GOLD_HATCHET = registerAxe("gold", ToolMaterial.GOLD, SizeOption.THREE_THREE, 1);
+    RegistryHolder<Item, HammerItem> DIAMOND_HATCHET = registerAxe("diamond", ToolMaterial.DIAMOND, SizeOption.THREE_THREE, 1);
+    RegistryHolder<Item, HammerItem> NETHERITE_HATCHET = registerAxe("netherite", ToolMaterial.NETHERITE, SizeOption.THREE_THREE, 1);
+
+    RegistryHolder<Item, HammerItem> STONE_IMPACT_HATCHET = registerAxe("stone_impact", ToolMaterial.STONE, SizeOption.THREE_THREE_THREE, 2);
+    RegistryHolder<Item, HammerItem> IRON_IMPACT_HATCHET = registerAxe("iron_impact", ToolMaterial.IRON, SizeOption.THREE_THREE_THREE, 2);
+    RegistryHolder<Item, HammerItem> GOLD_IMPACT_HATCHET = registerAxe("gold_impact", ToolMaterial.GOLD, SizeOption.THREE_THREE_THREE, 2);
+    RegistryHolder<Item, HammerItem> DIAMOND_IMPACT_HATCHET = registerAxe("diamond_impact", ToolMaterial.DIAMOND, SizeOption.THREE_THREE_THREE, 2);
+    RegistryHolder<Item, HammerItem> NETHERITE_IMPACT_HATCHET = registerAxe("netherite_impact", ToolMaterial.NETHERITE, SizeOption.THREE_THREE_THREE, 2);
+
+    RegistryHolder<Item, HammerItem> STONE_FIVE_HATCHET = registerAxe("stone_reinforced", ToolMaterial.STONE, SizeOption.FIVE_FIVE, 3);
+    RegistryHolder<Item, HammerItem> IRON_FIVE_HATCHET = registerAxe("iron_reinforced", ToolMaterial.IRON, SizeOption.FIVE_FIVE, 3);
+    RegistryHolder<Item, HammerItem> GOLD_FIVE_HATCHET = registerAxe("gold_reinforced", ToolMaterial.GOLD, SizeOption.FIVE_FIVE, 3);
+    RegistryHolder<Item, HammerItem> DIAMOND_FIVE_HATCHET = registerAxe("diamond_reinforced", ToolMaterial.DIAMOND, SizeOption.FIVE_FIVE, 3);
+    RegistryHolder<Item, HammerItem> NETHERITE_FIVE_HATCHET = registerAxe("netherite_reinforced", ToolMaterial.NETHERITE, SizeOption.FIVE_FIVE, 3);
+
+    RegistryHolder<Item, HammerItem> STONE_FIVE_IMPACT_HATCHET = registerAxe("stone_reinforced_impact", ToolMaterial.STONE, SizeOption.FIVE_FIVE_THREE, 4);
+    RegistryHolder<Item, HammerItem> IRON_FIVE_IMPACT_HATCHET = registerAxe("iron_reinforced_impact", ToolMaterial.IRON, SizeOption.FIVE_FIVE_THREE, 4);
+    RegistryHolder<Item, HammerItem> GOLD_FIVE_IMPACT_HATCHET = registerAxe("gold_reinforced_impact", ToolMaterial.GOLD, SizeOption.FIVE_FIVE_THREE, 4);
+    RegistryHolder<Item, HammerItem> DIAMOND_FIVE_IMPACT_HATCHET = registerAxe("diamond_reinforced_impact", ToolMaterial.DIAMOND, SizeOption.FIVE_FIVE_THREE, 4);
+    RegistryHolder<Item, HammerItem> NETHERITE_FIVE_IMPACT_HATCHET = registerAxe("netherite_reinforced_impact", ToolMaterial.NETHERITE, SizeOption.FIVE_FIVE_THREE, 4);
+
+    RegistryHolder<Item, HammerItem> STONE_FIVE_DESTROY_HATCHET = registerAxe("stone_destructor", ToolMaterial.STONE, SizeOption.FIVE_FIVE_FIVE, 5);
+    RegistryHolder<Item, HammerItem> IRON_FIVE_DESTROY_HATCHET = registerAxe("iron_destructor", ToolMaterial.IRON, SizeOption.FIVE_FIVE_FIVE, 5);
+    RegistryHolder<Item, HammerItem> GOLD_FIVE_DESTROY_HATCHET = registerAxe("gold_destructor", ToolMaterial.GOLD, SizeOption.FIVE_FIVE_FIVE, 5);
+    RegistryHolder<Item, HammerItem> DIAMOND_FIVE_DESTROY_HATCHET = registerAxe("diamond_destructor", ToolMaterial.DIAMOND, SizeOption.FIVE_FIVE_FIVE, 5);
+    RegistryHolder<Item, HammerItem> NETHERITE_FIVE_DESTROY_HATCHET = registerAxe("netherite_destructor", ToolMaterial.NETHERITE, SizeOption.FIVE_FIVE_FIVE, 5);
+
+    //Other Items
     RegistryHolder<Item, Item> IMPACT_CORE = Hammers.ITEMS.register("impact_core", () -> new Item(DEFAULT_PROPERTIES.apply("impact_core")));
     RegistryHolder<Item, Item> REINFORCED_CORE = Hammers.ITEMS.register("reinforced_core", () -> new Item(DEFAULT_PROPERTIES.apply("reinforced_core")));
     RegistryHolder<Item, Item> REINFORCED_IMPACT_CORE = Hammers.ITEMS.register("reinforced_impact_core", () -> new Item(DEFAULT_PROPERTIES.apply("reinforced_impact_core")));
@@ -56,8 +122,22 @@ public interface HammerItems {
 
     private static RegistryHolder<Item, HammerItem> registerHammer(String name, ToolMaterial material, SizeOption size, int level) {
         RegistryHolder<Item, HammerItem> register = Hammers.ITEMS.register(name + "_hammer", () -> new HammerItem(DEFAULT_PROPERTIES.apply(name + "_hammer"),
-                material, size.radius, size.depth, level));
+                material, size.radius, size.depth, level, "pickaxe"));
         HAMMERS.add(register);
+        return register;
+    }
+
+    private static RegistryHolder<Item, HammerItem> registerShovel(String name, ToolMaterial material, SizeOption size, int level) {
+        RegistryHolder<Item, HammerItem> register = Hammers.ITEMS.register(name + "_spade", () -> new HammerItem(DEFAULT_PROPERTIES.apply(name + "_spade"),
+                material, size.radius, size.depth, level, "shovel"));
+        SPADES.add(register);
+        return register;
+    }
+
+    private static RegistryHolder<Item, HammerItem> registerAxe(String name, ToolMaterial material, SizeOption size, int level) {
+        RegistryHolder<Item, HammerItem> register = Hammers.ITEMS.register(name + "_hatchet", () -> new HammerItem(DEFAULT_PROPERTIES.apply(name + "_hatchet"),
+                material, size.radius, size.depth, level, "axe"));
+        HATCHETS.add(register);
         return register;
     }
 

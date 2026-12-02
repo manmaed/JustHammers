@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "minecraft:netherite_ingot",
+    "b": "minecraft:stick",
+    "c": "minecraft:string"
+  },
+  "pattern": [
+    "cac",
+    " b ",
+    " b "
+  ],
+  "result": {
+    "id": "justhammers:netherite_spade"
+  }
+}

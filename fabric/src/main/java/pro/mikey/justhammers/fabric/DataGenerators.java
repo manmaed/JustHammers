@@ -52,14 +52,26 @@ public class DataGenerators implements DataGeneratorEntrypoint {
             List<ResourceKey<Item>> hammers = HammerItems.HAMMERS.stream()
                     .map(e -> e.createResourceKey(Registries.ITEM))
                     .toList();
+            List<ResourceKey<Item>> shovels = HammerItems.SPADES.stream()
+                    .map(e -> e.createResourceKey(Registries.ITEM))
+                    .toList();
+            List<ResourceKey<Item>> axes = HammerItems.HATCHETS.stream()
+                    .map(e -> e.createResourceKey(Registries.ITEM))
+                    .toList();
 
-            this.builder(ItemTags.DURABILITY_ENCHANTABLE).addAll(hammers);
-            this.builder(ItemTags.MINING_LOOT_ENCHANTABLE).addAll(hammers);
-            this.builder(ItemTags.VANISHING_ENCHANTABLE).addAll(hammers);
-            this.builder(ItemTags.MINING_ENCHANTABLE).addAll(hammers);
+            this.builder(ItemTags.DURABILITY_ENCHANTABLE).addAll(hammers).addAll(shovels).addAll(axes);
+            this.builder(ItemTags.MINING_LOOT_ENCHANTABLE).addAll(hammers).addAll(shovels).addAll(axes);
+            this.builder(ItemTags.VANISHING_ENCHANTABLE).addAll(hammers).addAll(shovels).addAll(axes);
+            this.builder(ItemTags.MINING_ENCHANTABLE).addAll(hammers).addAll(shovels).addAll(axes);
 
             this.builder(HammerTags.HAMMERS).addAll(hammers);
             this.builder(ItemTags.PICKAXES).addAll(hammers);
+
+            this.builder(HammerTags.SPADES).addAll(shovels);
+            this.builder(ItemTags.SHOVELS).addAll(shovels);
+
+            this.builder(HammerTags.HATCHETS).addAll(axes);
+            this.builder(ItemTags.AXES).addAll(axes);
         }
     }
 
@@ -87,29 +99,81 @@ public class DataGenerators implements DataGeneratorEntrypoint {
                     standardHammer(HammerItems.DIAMOND_HAMMER, Items.DIAMOND);
                     standardHammer(HammerItems.NETHERITE_HAMMER, Items.NETHERITE_INGOT);
 
+                    standardSpade(HammerItems.STONE_SPADE, Items.STONE);
+                    standardSpade(HammerItems.IRON_SPADE, Items.IRON_INGOT);
+                    standardSpade(HammerItems.GOLD_SPADE, Items.GOLD_INGOT);
+                    standardSpade(HammerItems.DIAMOND_SPADE, Items.DIAMOND);
+                    standardSpade(HammerItems.NETHERITE_SPADE, Items.NETHERITE_INGOT);
+
+                    standardAxe(HammerItems.STONE_HATCHET, Items.STONE);
+                    standardAxe(HammerItems.IRON_HATCHET, Items.IRON_INGOT);
+                    standardAxe(HammerItems.GOLD_HATCHET, Items.GOLD_INGOT);
+                    standardAxe(HammerItems.DIAMOND_HATCHET, Items.DIAMOND);
+                    standardAxe(HammerItems.NETHERITE_HATCHET, Items.NETHERITE_INGOT);
+
                     coreHammer(HammerItems.STONE_IMPACT_HAMMER, HammerItems.IMPACT_CORE, Items.STONE);
                     coreHammer(HammerItems.IRON_IMPACT_HAMMER, HammerItems.IMPACT_CORE, Items.IRON_BLOCK);
                     coreHammer(HammerItems.GOLD_IMPACT_HAMMER, HammerItems.IMPACT_CORE, Items.GOLD_BLOCK);
                     coreHammer(HammerItems.DIAMOND_IMPACT_HAMMER, HammerItems.IMPACT_CORE, Items.DIAMOND_BLOCK);
                     coreHammer(HammerItems.NETHERITE_IMPACT_HAMMER, HammerItems.IMPACT_CORE, Items.NETHERITE_BLOCK);
+                    coreHammer(HammerItems.STONE_IMPACT_SPADE, HammerItems.IMPACT_CORE, Items.STONE);
+                    coreHammer(HammerItems.IRON_IMPACT_SPADE, HammerItems.IMPACT_CORE, Items.IRON_BLOCK);
+                    coreHammer(HammerItems.GOLD_IMPACT_SPADE, HammerItems.IMPACT_CORE, Items.GOLD_BLOCK);
+                    coreHammer(HammerItems.DIAMOND_IMPACT_SPADE, HammerItems.IMPACT_CORE, Items.DIAMOND_BLOCK);
+                    coreHammer(HammerItems.NETHERITE_IMPACT_SPADE, HammerItems.IMPACT_CORE, Items.NETHERITE_BLOCK);
+                    coreHammer(HammerItems.STONE_IMPACT_HATCHET, HammerItems.IMPACT_CORE, Items.STONE);
+                    coreHammer(HammerItems.IRON_IMPACT_HATCHET, HammerItems.IMPACT_CORE, Items.IRON_BLOCK);
+                    coreHammer(HammerItems.GOLD_IMPACT_HATCHET, HammerItems.IMPACT_CORE, Items.GOLD_BLOCK);
+                    coreHammer(HammerItems.DIAMOND_IMPACT_HATCHET, HammerItems.IMPACT_CORE, Items.DIAMOND_BLOCK);
+                    coreHammer(HammerItems.NETHERITE_IMPACT_HATCHET, HammerItems.IMPACT_CORE, Items.NETHERITE_BLOCK);
 
                     coreHammer(HammerItems.STONE_FIVE_HAMMER, HammerItems.REINFORCED_CORE, Items.STONE);
                     coreHammer(HammerItems.IRON_FIVE_HAMMER, HammerItems.REINFORCED_CORE, Items.IRON_BLOCK);
                     coreHammer(HammerItems.GOLD_FIVE_HAMMER, HammerItems.REINFORCED_CORE, Items.GOLD_BLOCK);
                     coreHammer(HammerItems.DIAMOND_FIVE_HAMMER, HammerItems.REINFORCED_CORE, Items.DIAMOND_BLOCK);
                     coreHammer(HammerItems.NETHERITE_FIVE_HAMMER, HammerItems.REINFORCED_CORE, Items.NETHERITE_BLOCK);
+                    coreHammer(HammerItems.STONE_FIVE_SPADE, HammerItems.REINFORCED_CORE, Items.STONE);
+                    coreHammer(HammerItems.IRON_FIVE_SPADE, HammerItems.REINFORCED_CORE, Items.IRON_BLOCK);
+                    coreHammer(HammerItems.GOLD_FIVE_SPADE, HammerItems.REINFORCED_CORE, Items.GOLD_BLOCK);
+                    coreHammer(HammerItems.DIAMOND_FIVE_SPADE, HammerItems.REINFORCED_CORE, Items.DIAMOND_BLOCK);
+                    coreHammer(HammerItems.NETHERITE_FIVE_SPADE, HammerItems.REINFORCED_CORE, Items.NETHERITE_BLOCK);
+                    coreHammer(HammerItems.STONE_FIVE_HATCHET, HammerItems.REINFORCED_CORE, Items.STONE);
+                    coreHammer(HammerItems.IRON_FIVE_HATCHET, HammerItems.REINFORCED_CORE, Items.IRON_BLOCK);
+                    coreHammer(HammerItems.GOLD_FIVE_HATCHET, HammerItems.REINFORCED_CORE, Items.GOLD_BLOCK);
+                    coreHammer(HammerItems.DIAMOND_FIVE_HATCHET, HammerItems.REINFORCED_CORE, Items.DIAMOND_BLOCK);
+                    coreHammer(HammerItems.NETHERITE_FIVE_HATCHET, HammerItems.REINFORCED_CORE, Items.NETHERITE_BLOCK);
 
                     coreHammer(HammerItems.STONE_FIVE_IMPACT_HAMMER, HammerItems.REINFORCED_IMPACT_CORE, Items.STONE);
                     coreHammer(HammerItems.IRON_FIVE_IMPACT_HAMMER, HammerItems.REINFORCED_IMPACT_CORE, Items.IRON_BLOCK);
                     coreHammer(HammerItems.GOLD_FIVE_IMPACT_HAMMER, HammerItems.REINFORCED_IMPACT_CORE, Items.GOLD_BLOCK);
                     coreHammer(HammerItems.DIAMOND_FIVE_IMPACT_HAMMER, HammerItems.REINFORCED_IMPACT_CORE, Items.DIAMOND_BLOCK);
                     coreHammer(HammerItems.NETHERITE_FIVE_IMPACT_HAMMER, HammerItems.REINFORCED_IMPACT_CORE, Items.NETHERITE_BLOCK);
+                    coreHammer(HammerItems.STONE_FIVE_IMPACT_SPADE, HammerItems.REINFORCED_IMPACT_CORE, Items.STONE);
+                    coreHammer(HammerItems.IRON_FIVE_IMPACT_SPADE, HammerItems.REINFORCED_IMPACT_CORE, Items.IRON_BLOCK);
+                    coreHammer(HammerItems.GOLD_FIVE_IMPACT_SPADE, HammerItems.REINFORCED_IMPACT_CORE, Items.GOLD_BLOCK);
+                    coreHammer(HammerItems.DIAMOND_FIVE_IMPACT_SPADE, HammerItems.REINFORCED_IMPACT_CORE, Items.DIAMOND_BLOCK);
+                    coreHammer(HammerItems.NETHERITE_FIVE_IMPACT_SPADE, HammerItems.REINFORCED_IMPACT_CORE, Items.NETHERITE_BLOCK);
+                    coreHammer(HammerItems.STONE_FIVE_IMPACT_HATCHET, HammerItems.REINFORCED_IMPACT_CORE, Items.STONE);
+                    coreHammer(HammerItems.IRON_FIVE_IMPACT_HATCHET, HammerItems.REINFORCED_IMPACT_CORE, Items.IRON_BLOCK);
+                    coreHammer(HammerItems.GOLD_FIVE_IMPACT_HATCHET, HammerItems.REINFORCED_IMPACT_CORE, Items.GOLD_BLOCK);
+                    coreHammer(HammerItems.DIAMOND_FIVE_IMPACT_HATCHET, HammerItems.REINFORCED_IMPACT_CORE, Items.DIAMOND_BLOCK);
+                    coreHammer(HammerItems.NETHERITE_FIVE_IMPACT_HATCHET, HammerItems.REINFORCED_IMPACT_CORE, Items.NETHERITE_BLOCK);
 
                     coreHammer(HammerItems.STONE_FIVE_DESTROY_HAMMER, HammerItems.DESTRUCTOR_CORE, Items.STONE);
                     coreHammer(HammerItems.IRON_FIVE_DESTROY_HAMMER, HammerItems.DESTRUCTOR_CORE, Items.IRON_BLOCK);
                     coreHammer(HammerItems.GOLD_FIVE_DESTROY_HAMMER, HammerItems.DESTRUCTOR_CORE, Items.GOLD_BLOCK);
                     coreHammer(HammerItems.DIAMOND_FIVE_DESTROY_HAMMER, HammerItems.DESTRUCTOR_CORE, Items.DIAMOND_BLOCK);
                     coreHammer(HammerItems.NETHERITE_FIVE_DESTROY_HAMMER, HammerItems.DESTRUCTOR_CORE, Items.NETHERITE_BLOCK);
+                    coreHammer(HammerItems.STONE_FIVE_DESTROY_SPADE, HammerItems.DESTRUCTOR_CORE, Items.STONE);
+                    coreHammer(HammerItems.IRON_FIVE_DESTROY_SPADE, HammerItems.DESTRUCTOR_CORE, Items.IRON_BLOCK);
+                    coreHammer(HammerItems.GOLD_FIVE_DESTROY_SPADE, HammerItems.DESTRUCTOR_CORE, Items.GOLD_BLOCK);
+                    coreHammer(HammerItems.DIAMOND_FIVE_DESTROY_SPADE, HammerItems.DESTRUCTOR_CORE, Items.DIAMOND_BLOCK);
+                    coreHammer(HammerItems.NETHERITE_FIVE_DESTROY_SPADE, HammerItems.DESTRUCTOR_CORE, Items.NETHERITE_BLOCK);
+                    coreHammer(HammerItems.STONE_FIVE_DESTROY_HATCHET, HammerItems.DESTRUCTOR_CORE, Items.STONE);
+                    coreHammer(HammerItems.IRON_FIVE_DESTROY_HATCHET, HammerItems.DESTRUCTOR_CORE, Items.IRON_BLOCK);
+                    coreHammer(HammerItems.GOLD_FIVE_DESTROY_HATCHET, HammerItems.DESTRUCTOR_CORE, Items.GOLD_BLOCK);
+                    coreHammer(HammerItems.DIAMOND_FIVE_DESTROY_HATCHET, HammerItems.DESTRUCTOR_CORE, Items.DIAMOND_BLOCK);
+                    coreHammer(HammerItems.NETHERITE_FIVE_DESTROY_HATCHET, HammerItems.DESTRUCTOR_CORE, Items.NETHERITE_BLOCK);
 
                     // These kinda suck
                     core(HammerItems.IMPACT_CORE, Items.REDSTONE, HammerItems.NETHERITE_HAMMER.get(), Items.IRON_BLOCK, Items.GOLD_BLOCK);
@@ -124,6 +188,28 @@ public class DataGenerators implements DataGeneratorEntrypoint {
                             .define('b', Items.STICK)
                             .pattern("aba")
                             .pattern(" ba")
+                            .pattern(" b ")
+                            .unlockedBy("has_material", has(material))
+                            .save(this.output);
+                }
+
+                private void standardSpade(RegistryHolder<Item, HammerItem> hammer, ItemLike material) {
+                    this.shaped(RecipeCategory.TOOLS, hammer.get())
+                            .define('a', material)
+                            .define('b', Items.STICK)
+                            .define('c', Items.STRING)
+                            .pattern("cac")
+                            .pattern(" b ")
+                            .pattern(" b ")
+                            .unlockedBy("has_material", has(material))
+                            .save(this.output);
+                }
+                private void standardAxe(RegistryHolder<Item, HammerItem> hammer, ItemLike material) {
+                    this.shaped(RecipeCategory.TOOLS, hammer.get())
+                            .define('a', material)
+                            .define('b', Items.STICK)
+                            .pattern("aba")
+                            .pattern("aba")
                             .pattern(" b ")
                             .unlockedBy("has_material", has(material))
                             .save(this.output);
@@ -190,6 +276,58 @@ public class DataGenerators implements DataGeneratorEntrypoint {
             translationBuilder.add(HammerItems.DIAMOND_FIVE_DESTROY_HAMMER.get(), "Diamond Destructor Hammer");
             translationBuilder.add(HammerItems.NETHERITE_FIVE_DESTROY_HAMMER.get(), "Netherite Destructor Hammer");
 
+            translationBuilder.add(HammerItems.STONE_SPADE.get(), "Stone Spade");
+            translationBuilder.add(HammerItems.IRON_SPADE.get(), "Iron Spade");
+            translationBuilder.add(HammerItems.GOLD_SPADE.get(), "Gold Spade");
+            translationBuilder.add(HammerItems.DIAMOND_SPADE.get(), "Diamond Spade");
+            translationBuilder.add(HammerItems.NETHERITE_SPADE.get(), "Netherite Spade");
+            translationBuilder.add(HammerItems.STONE_IMPACT_SPADE.get(), "Stone Impact Spade");
+            translationBuilder.add(HammerItems.IRON_IMPACT_SPADE.get(), "Iron Impact Spade");
+            translationBuilder.add(HammerItems.GOLD_IMPACT_SPADE.get(), "Gold Impact Spade");
+            translationBuilder.add(HammerItems.DIAMOND_IMPACT_SPADE.get(), "Diamond Impact Spade");
+            translationBuilder.add(HammerItems.NETHERITE_IMPACT_SPADE.get(), "Netherite Impact Spade");
+            translationBuilder.add(HammerItems.STONE_FIVE_SPADE.get(), "Stone Reinforced Spade");
+            translationBuilder.add(HammerItems.IRON_FIVE_SPADE.get(), "Iron Reinforced Spade");
+            translationBuilder.add(HammerItems.GOLD_FIVE_SPADE.get(), "Gold Reinforced Spade");
+            translationBuilder.add(HammerItems.DIAMOND_FIVE_SPADE.get(), "Diamond Reinforced Spade");
+            translationBuilder.add(HammerItems.NETHERITE_FIVE_SPADE.get(), "Netherite Reinforced Spade");
+            translationBuilder.add(HammerItems.STONE_FIVE_IMPACT_SPADE.get(), "Stone Reinforced Impact Spade");
+            translationBuilder.add(HammerItems.IRON_FIVE_IMPACT_SPADE.get(), "Iron Reinforced Impact Spade");
+            translationBuilder.add(HammerItems.GOLD_FIVE_IMPACT_SPADE.get(), "Gold Reinforced Impact Spade");
+            translationBuilder.add(HammerItems.DIAMOND_FIVE_IMPACT_SPADE.get(), "Diamond Reinforced Impact Spade");
+            translationBuilder.add(HammerItems.NETHERITE_FIVE_IMPACT_SPADE.get(), "Netherite Reinforced Impact Spade");
+            translationBuilder.add(HammerItems.STONE_FIVE_DESTROY_SPADE.get(), "Stone Destructor Spade");
+            translationBuilder.add(HammerItems.IRON_FIVE_DESTROY_SPADE.get(), "Iron Destructor Spade");
+            translationBuilder.add(HammerItems.GOLD_FIVE_DESTROY_SPADE.get(), "Gold Destructor Spade");
+            translationBuilder.add(HammerItems.DIAMOND_FIVE_DESTROY_SPADE.get(), "Diamond Destructor Spade");
+            translationBuilder.add(HammerItems.NETHERITE_FIVE_DESTROY_SPADE.get(), "Netherite Destructor Spade");
+
+            translationBuilder.add(HammerItems.STONE_HATCHET.get(), "Stone Hatchet");
+            translationBuilder.add(HammerItems.IRON_HATCHET.get(), "Iron Hatchet");
+            translationBuilder.add(HammerItems.GOLD_HATCHET.get(), "Gold Hatchet");
+            translationBuilder.add(HammerItems.DIAMOND_HATCHET.get(), "Diamond Hatchet");
+            translationBuilder.add(HammerItems.NETHERITE_HATCHET.get(), "Netherite Hatchet");
+            translationBuilder.add(HammerItems.STONE_IMPACT_HATCHET.get(), "Stone Impact Hatchet");
+            translationBuilder.add(HammerItems.IRON_IMPACT_HATCHET.get(), "Iron Impact Hatchet");
+            translationBuilder.add(HammerItems.GOLD_IMPACT_HATCHET.get(), "Gold Impact Hatchet");
+            translationBuilder.add(HammerItems.DIAMOND_IMPACT_HATCHET.get(), "Diamond Impact Hatchet");
+            translationBuilder.add(HammerItems.NETHERITE_IMPACT_HATCHET.get(), "Netherite Impact Hatchet");
+            translationBuilder.add(HammerItems.STONE_FIVE_HATCHET.get(), "Stone Reinforced Hatchet");
+            translationBuilder.add(HammerItems.IRON_FIVE_HATCHET.get(), "Iron Reinforced Hatchet");
+            translationBuilder.add(HammerItems.GOLD_FIVE_HATCHET.get(), "Gold Reinforced Hatchet");
+            translationBuilder.add(HammerItems.DIAMOND_FIVE_HATCHET.get(), "Diamond Reinforced Hatchet");
+            translationBuilder.add(HammerItems.NETHERITE_FIVE_HATCHET.get(), "Netherite Reinforced Hatchet");
+            translationBuilder.add(HammerItems.STONE_FIVE_IMPACT_HATCHET.get(), "Stone Reinforced Impact Hatchet");
+            translationBuilder.add(HammerItems.IRON_FIVE_IMPACT_HATCHET.get(), "Iron Reinforced Impact Hatchet");
+            translationBuilder.add(HammerItems.GOLD_FIVE_IMPACT_HATCHET.get(), "Gold Reinforced Impact Hatchet");
+            translationBuilder.add(HammerItems.DIAMOND_FIVE_IMPACT_HATCHET.get(), "Diamond Reinforced Impact Hatchet");
+            translationBuilder.add(HammerItems.NETHERITE_FIVE_IMPACT_HATCHET.get(), "Netherite Reinforced Impact Hatchet");
+            translationBuilder.add(HammerItems.STONE_FIVE_DESTROY_HATCHET.get(), "Stone Destructor Hatchet");
+            translationBuilder.add(HammerItems.IRON_FIVE_DESTROY_HATCHET.get(), "Iron Destructor Hatchet");
+            translationBuilder.add(HammerItems.GOLD_FIVE_DESTROY_HATCHET.get(), "Gold Destructor Hatchet");
+            translationBuilder.add(HammerItems.DIAMOND_FIVE_DESTROY_HATCHET.get(), "Diamond Destructor Hatchet");
+            translationBuilder.add(HammerItems.NETHERITE_FIVE_DESTROY_HATCHET.get(), "Netherite Destructor Hatchet");
+
             translationBuilder.add(HammerItems.IMPACT_CORE.get(), "Impact Core");
             translationBuilder.add(HammerItems.REINFORCED_CORE.get(), "Reinforced Core");
             translationBuilder.add(HammerItems.REINFORCED_IMPACT_CORE.get(), "Reinforced Impact Core");
@@ -200,7 +338,11 @@ public class DataGenerators implements DataGeneratorEntrypoint {
 
             translationBuilder.add("itemGroup.justhammers.justhammers_tab", "Just Hammers");
             translationBuilder.add(HammerTags.HAMMERS, "Hammers");
+            translationBuilder.add(HammerTags.SPADES, "Spades");
+            translationBuilder.add(HammerTags.HATCHETS, "Hatchets");
             translationBuilder.add(HammerTags.HAMMER_NO_SMASHY, "Hammers Cannot Break This Block");
+            translationBuilder.add(HammerTags.SPADES_NO_SMASHY, "Spades Cannot Break This Block");
+            translationBuilder.add(HammerTags.HATCHETS_NO_SMASHY, "Hatchets Cannot Break This Block");
         }
     }
 
@@ -217,6 +359,8 @@ public class DataGenerators implements DataGeneratorEntrypoint {
         @Override
         public void generateItemModels(ItemModelGenerators itemModelGenerator) {
             HammerItems.HAMMERS.forEach(e -> handHeldItemHandheld(itemModelGenerator, e));
+            HammerItems.SPADES.forEach(e -> handHeldItemHandheld(itemModelGenerator, e));
+            HammerItems.HATCHETS.forEach(e -> handHeldItemHandheld(itemModelGenerator, e));
 
             handHeldItem(itemModelGenerator, HammerItems.IMPACT_CORE);
             handHeldItem(itemModelGenerator, HammerItems.REINFORCED_CORE);
